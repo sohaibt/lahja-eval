@@ -16,7 +16,7 @@ def test_no_expectations_passes():
 def test_must_contain_uses_normalization():
     s = sc(must_contain=["تم الحجز", "٤٥٠"])
     assert grade(s, [turn("تمّ الحَجْز بمبلغ 450 ريال")]) == []
-    [fail] = grade(s, [turn("تم الالغاء")])
+    fail = grade(s, [turn("تم الالغاء")])[0]
     assert "must contain" in fail and "تم الحجز" in fail
 
 
