@@ -1,0 +1,5 @@
+include LICENSE README.md action.yml
+recursive-include lahja_eval/data *.yaml
+recursive-include tests *.py
+recursive-include examples *
+recursive-include docs *.md

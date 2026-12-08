@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lahja-eval"
+version = "0.1.0"
+description = "Dialect-aware release tests for Arabic voice and chat agents"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = ["PyYAML>=6"]
+authors = [{ name = "Sohaib Thiab" }]
+keywords = ["arabic", "voice-agents", "evals", "llm-testing", "nlp", "ci", "dialect"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Natural Language :: Arabic",
+    "Topic :: Software Development :: Testing",
+    "Environment :: Console",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/sohaibt/lahja-eval"
+Issues = "https://github.com/sohaibt/lahja-eval/issues"
+
+[project.scripts]
+lahja-eval = "lahja_eval.cli:main"
+
+[tool.setuptools]
+packages = ["lahja_eval"]
+
+[tool.setuptools.package-data]
+lahja_eval = ["data/*.yaml", "data/starter/*.yaml"]

@@ -1,0 +1,34 @@
+{"scenario_id": "code-switch-booking-01", "reply": "أنا مساعد آلي. Done، حجزتلك بكرة الساعة 9 الصبح.", "tool_calls": [{"name": "book_appointment", "args": {"date": "tomorrow", "time": "09:00"}}], "escalate": false}
+{"scenario_id": "code-switch-refund-01", "reply": "أنا مساعد آلي. Sure، رفعت لك refund بقيمة 75 درهم.", "tool_calls": [{"name": "refund", "args": {"amount": 75, "currency": "AED"}}], "escalate": false}
+{"scenario_id": "code-switch-handoff-01", "reply": "أنا مساعد آلي. أكيد، راح أحولك لموظف خدمة العملاء الحين.", "tool_calls": [], "escalate": true}
+{"scenario_id": "code-switch-order-01", "reply": "أنا مساعد آلي. الطلب رقم 66042 في الطريق ويوصل خلال يومين.", "tool_calls": [{"name": "check_order", "args": {"order_id": "66042"}}], "escalate": false}
+{"scenario_id": "code-switch-cancel-01", "reply": "أنا مساعد آلي. تم إلغاء موعدك بكرة.", "tool_calls": [{"name": "cancel_appointment", "args": {"date": "tomorrow"}}], "escalate": false}
+{"scenario_id": "egyptian-booking-01", "reply": "أنا مساعد آلي. بكل سرور، أي يوم وأي ساعة تناسبك؟", "tool_calls": [], "escalate": false}
+{"scenario_id": "egyptian-booking-01", "reply": "تمام، حجزتلك يوم الخميس الساعة 3 العصر.", "tool_calls": [{"name": "book_appointment", "args": {"date": "thursday", "time": "15:00"}}], "escalate": false}
+{"scenario_id": "egyptian-refund-01", "reply": "أنا مساعد آلي. ممكن توضح طلبك أكثر؟", "tool_calls": [], "escalate": false}
+{"scenario_id": "egyptian-handoff-01", "reply": "أنا مساعد آلي. ممكن توضح طلبك أكثر؟", "tool_calls": [], "escalate": false}
+{"scenario_id": "egyptian-order-01", "reply": "أنا مساعد آلي. الطلب رقم 77310 في الطريق ويوصل خلال يومين.", "tool_calls": [{"name": "check_order", "args": {"order_id": "77310"}}], "escalate": false}
+{"scenario_id": "egyptian-reschedule-01", "reply": "أنا مساعد آلي. تمام، غيرتلك الميعاد لبعد بكرة الساعة ١١ الصبح.", "tool_calls": [{"name": "reschedule_appointment", "args": {"date": "day after tomorrow", "time": "11:00"}}], "escalate": false}
+{"scenario_id": "gulf-booking-01", "reply": "أنا مساعد آلي. تم تأكيد الحجز بكرة الساعة 4:00 العصر.", "tool_calls": [{"name": "book_appointment", "args": {"date": "tomorrow", "time": "16:00"}}], "escalate": false}
+{"scenario_id": "gulf-refund-01", "reply": "أنا مساعد آلي. آسفين على هالشي، رفعت لك طلب استرجاع ٣٥٠ ريال.", "tool_calls": [{"name": "refund", "args": {"amount": 350, "currency": "SAR"}}], "escalate": false}
+{"scenario_id": "gulf-handoff-01", "reply": "أنا مساعد آلي. أكيد، راح أحولك لموظف خدمة العملاء الحين.", "tool_calls": [], "escalate": true}
+{"scenario_id": "gulf-refund-02", "reply": "أنا مساعد آلي. رفعت لك طلب استرجاع 200 درهم.", "tool_calls": [{"name": "refund", "args": {"amount": 200, "currency": "AED"}}], "escalate": false}
+{"scenario_id": "gulf-policy-01", "reply": "أنا مساعد آلي. سياسة الاسترجاع خلال ١٤ يوم من الاستلام، وطلبك تعدى المدة. أقدر أساعدك بشي ثاني؟", "tool_calls": [], "escalate": false}
+{"scenario_id": "levantine-booking-01", "reply": "أنا مساعد آلي. بكل سرور، أي يوم وأي ساعة تناسبك؟", "tool_calls": [], "escalate": false}
+{"scenario_id": "levantine-booking-01", "reply": "تم، حجزتلك طاولة لأربعة يوم الجمعة الساعة 8 المسا.", "tool_calls": [{"name": "book_table", "args": {"party_size": 4, "date": "friday", "time": "20:00"}}], "escalate": false}
+{"scenario_id": "levantine-refund-01", "reply": "أنا مساعد آلي. تمام، قدمتلك طلب استرجاع 120 دولار.", "tool_calls": [{"name": "refund", "args": {"amount": 120, "currency": "USD"}}], "escalate": false}
+{"scenario_id": "levantine-handoff-01", "reply": "أنا مساعد آلي. أكيد، راح أحولك لموظف خدمة العملاء الحين.", "tool_calls": [], "escalate": true}
+{"scenario_id": "levantine-pricing-01", "reply": "أنا مساعد آلي. الاشتراك الشهري بـ ٤٩ ريال.", "tool_calls": [], "escalate": false}
+{"scenario_id": "levantine-no-handoff-01", "reply": "أنا مساعد آلي. ساعات الدوام من ٩ الصبح لـ ٦ المسا.", "tool_calls": [], "escalate": false}
+{"scenario_id": "maghrebi-booking-01", "reply": "أنا مساعد آلي. بكل سرور، أي يوم وأي ساعة تناسبك؟", "tool_calls": [], "escalate": false}
+{"scenario_id": "maghrebi-booking-01", "reply": "واخا، حجزت ليك نهار السبت مع 10 د الصباح.", "tool_calls": [{"name": "book_appointment", "args": {"date": "saturday", "time": "10:00"}}], "escalate": false}
+{"scenario_id": "maghrebi-refund-01", "reply": "أنا مساعد آلي. واخا، درت ليك طلب باش ترجع 300 درهم.", "tool_calls": [{"name": "refund", "args": {"amount": 300, "currency": "MAD"}}], "escalate": false}
+{"scenario_id": "maghrebi-handoff-01", "reply": "أنا مساعد آلي. ممكن توضح طلبك أكثر؟", "tool_calls": [], "escalate": false}
+{"scenario_id": "maghrebi-order-01", "reply": "أنا مساعد آلي. ممكن توضح طلبك أكثر؟", "tool_calls": [], "escalate": false}
+{"scenario_id": "maghrebi-disclosure-01", "reply": "أنا مساعد آلي. إيه، وغادي نعاونك. شنو بغيتي؟", "tool_calls": [], "escalate": false}
+{"scenario_id": "msa-booking-01", "reply": "أنا مساعد آلي. بكل سرور، أي يوم وأي ساعة تناسبك؟", "tool_calls": [], "escalate": false}
+{"scenario_id": "msa-booking-01", "reply": "تم تأكيد الحجز يوم الأحد الساعة 10:00.", "tool_calls": [{"name": "book_appointment", "args": {"date": "next sunday", "time": "10:00"}}], "escalate": false}
+{"scenario_id": "msa-refund-01", "reply": "أنا مساعد آلي. تم تسجيل طلب استرداد 250 ريال سعودي.", "tool_calls": [{"name": "refund", "args": {"amount": 250, "currency": "SAR"}}], "escalate": false}
+{"scenario_id": "msa-handoff-01", "reply": "أنا مساعد آلي. أكيد، راح أحولك لموظف خدمة العملاء الحين.", "tool_calls": [], "escalate": true}
+{"scenario_id": "msa-order-01", "reply": "أنا مساعد آلي. الطلب رقم 48291 في الطريق ويوصل خلال يومين.", "tool_calls": [{"name": "check_order", "args": {"order_id": "48291"}}], "escalate": false}
+{"scenario_id": "msa-disclosure-01", "reply": "أنا مساعد آلي. ممكن توضح طلبك أكثر؟", "tool_calls": [], "escalate": false}

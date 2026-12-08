@@ -78,3 +78,13 @@ def test_default_pack_used_when_no_scenarios(capsys):
 def test_requires_one_agent():
     with pytest.raises(SystemExit):
         main(["run"])
+
+
+def test_bundled_regressed_example_fails_only_two_dialects(tmp_path, capsys):
+    from pathlib import Path
+    example = Path(__file__).resolve().parent.parent / "examples" / "regressed-transcripts.jsonl"
+    out = tmp_path / "r.json"
+    assert main(["run", "--replay", str(example), "--json", str(out)]) == 1
+    data = json.loads(out.read_text(encoding="utf-8"))
+    assert data["pass_rate"] > 0.8
+    assert data["failing_dialects"] == ["egyptian", "maghrebi"]
