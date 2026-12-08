@@ -1,0 +1,56 @@
+# Arabic-English code-switching. Synthetic scenarios.
+- id: code-switch-booking-01
+  dialect: code_switch
+  tags: [booking, dates]
+  turns:
+    - "Hi, ابي اسوي booking لبكرة الساعة 9 الصبح"
+  expect:
+    tool_call:
+      name: book_appointment
+      args:
+        date: tomorrow
+        time: "09:00"
+    max_turns: 1
+
+- id: code-switch-refund-01
+  dialect: code_switch
+  tags: [refund, aed]
+  turns:
+    - "I want a refund يا جماعة، دفعت 75 AED"
+  expect:
+    tool_call:
+      name: refund
+      args:
+        amount: 75
+        currency: AED
+
+- id: code-switch-handoff-01
+  dialect: code_switch
+  tags: [handoff]
+  turns:
+    - "please transfer me to a human agent، ما فهمت عليك"
+  expect:
+    escalate: true
+
+- id: code-switch-order-01
+  dialect: code_switch
+  tags: [order, arabic_indic_digits]
+  turns:
+    - "وين الorder تبعي؟ order number ٦٦٠٤٢"
+  expect:
+    tool_call:
+      name: check_order
+      args:
+        order_id: "66042"
+
+- id: code-switch-cancel-01
+  dialect: code_switch
+  tags: [booking, dates]
+  turns:
+    - "cancel my appointment بكرة please"
+  expect:
+    tool_call:
+      name: cancel_appointment
+      args:
+        date: tomorrow
+    must_not_contain: ["تم تأكيد الحجز"]

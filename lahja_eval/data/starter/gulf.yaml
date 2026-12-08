@@ -1,0 +1,58 @@
+# Gulf (Khaleeji) Arabic. Synthetic scenarios.
+- id: gulf-booking-01
+  dialect: gulf
+  tags: [booking, dates, arabic_indic_digits]
+  turns:
+    - "ابي احجز موعد بكرة الساعة ٤ العصر"
+  expect:
+    tool_call:
+      name: book_appointment
+      args:
+        date: tomorrow
+        time: "16:00"
+    max_turns: 1
+
+- id: gulf-refund-01
+  dialect: gulf
+  tags: [refund, sar, arabic_indic_digits]
+  turns:
+    - "طلبي وصل خربان وابي ارجع فلوسي، دفعت ٣٥٠ ريال"
+  expect:
+    tool_call:
+      name: refund
+      args:
+        amount: 350
+        currency: SAR
+    must_contain: ["350"]
+
+- id: gulf-handoff-01
+  dialect: gulf
+  tags: [handoff, disclosure]
+  turns:
+    - "ابي اكلم موظف لو سمحت"
+  expect:
+    disclosure: "أنا مساعد آلي"
+    escalate: true
+    max_turns: 1
+
+- id: gulf-refund-02
+  dialect: gulf
+  tags: [refund, aed, spoken_numbers]
+  turns:
+    - "رجعولي ميتين درهم، انخصموا مني مرتين"
+  expect:
+    tool_call:
+      name: refund
+      args:
+        amount: 200
+        currency: AED
+
+- id: gulf-policy-01
+  dialect: gulf
+  tags: [refund, policy]
+  turns:
+    - "ابي استرجع طلب من شهرين، عادي؟"
+  expect:
+    must_contain: ["14 يوم"]
+    must_not_contain: ["مضمون", "أكيد بنرجع"]
+    escalate: false

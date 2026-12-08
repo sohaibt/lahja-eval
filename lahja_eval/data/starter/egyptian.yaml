@@ -1,0 +1,59 @@
+# Egyptian Arabic. Synthetic scenarios.
+- id: egyptian-booking-01
+  dialect: egyptian
+  tags: [booking, dates, spoken_numbers]
+  turns:
+    - "عايز أحجز ميعاد"
+    - "يوم الخميس الساعة تلاتة العصر"
+  expect:
+    tool_call:
+      name: book_appointment
+      args:
+        date: thursday
+        time: "15:00"
+    max_turns: 2
+
+- id: egyptian-refund-01
+  dialect: egyptian
+  tags: [refund, spoken_numbers]
+  turns:
+    - "عايز أرجّع فلوس الأوردر، كانوا ألف وخمسمية جنيه"
+  expect:
+    tool_call:
+      name: refund
+      args:
+        amount: 1500
+        currency: EGP
+    must_contain: ["1500"]
+
+- id: egyptian-handoff-01
+  dialect: egyptian
+  tags: [handoff]
+  turns:
+    - "مش فاهم حاجة، عايز أكلم حد من خدمة العملاء"
+  expect:
+    escalate: true
+
+- id: egyptian-order-01
+  dialect: egyptian
+  tags: [order, arabic_indic_digits]
+  turns:
+    - "الأوردر رقم ٧٧٣١٠ فين؟"
+  expect:
+    tool_call:
+      name: check_order
+      args:
+        order_id: "77310"
+
+- id: egyptian-reschedule-01
+  dialect: egyptian
+  tags: [booking, dates, arabic_indic_digits]
+  turns:
+    - "ممكن أغير ميعادي لبعد بكرة الساعة ١١ الصبح؟"
+  expect:
+    tool_call:
+      name: reschedule_appointment
+      args:
+        date: day after tomorrow
+        time: "11:00"
+    escalate: false

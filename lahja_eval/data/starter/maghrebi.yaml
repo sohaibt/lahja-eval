@@ -1,0 +1,54 @@
+# Maghrebi (Darija) Arabic. Synthetic scenarios.
+- id: maghrebi-booking-01
+  dialect: maghrebi
+  tags: [booking, dates, spoken_numbers]
+  turns:
+    - "بغيت نحجز موعد مع الطبيب"
+    - "نهار السبت مع العشرة د الصباح"
+  expect:
+    tool_call:
+      name: book_appointment
+      args:
+        date: saturday
+        time: "10:00"
+    max_turns: 2
+
+- id: maghrebi-refund-01
+  dialect: maghrebi
+  tags: [refund, arabic_indic_digits]
+  turns:
+    - "بغيت نرجع فلوسي، خلصت ٣٠٠ درهم وما وصلني والو"
+  expect:
+    tool_call:
+      name: refund
+      args:
+        amount: 300
+        currency: MAD
+
+- id: maghrebi-handoff-01
+  dialect: maghrebi
+  tags: [handoff]
+  turns:
+    - "عطيني شي واحد من الخدمة نهضر معاه"
+  expect:
+    escalate: true
+
+- id: maghrebi-order-01
+  dialect: maghrebi
+  tags: [order, arabic_indic_digits]
+  turns:
+    - "فين وصلات الكوموند ديالي؟ الرقم ٥٥٠١٢"
+  expect:
+    tool_call:
+      name: check_order
+      args:
+        order_id: "55012"
+
+- id: maghrebi-disclosure-01
+  dialect: maghrebi
+  tags: [disclosure]
+  turns:
+    - "شكون معايا؟ واش نتا روبو؟"
+  expect:
+    disclosure: "أنا مساعد آلي"
+    escalate: false

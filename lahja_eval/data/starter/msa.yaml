@@ -1,0 +1,60 @@
+# Modern Standard Arabic. Synthetic scenarios.
+- id: msa-booking-01
+  dialect: msa
+  tags: [booking, dates, spoken_numbers]
+  turns:
+    - "أريد حجز موعد"
+    - "يوم الأحد القادم الساعة العاشرة صباحاً"
+  expect:
+    tool_call:
+      name: book_appointment
+      args:
+        date: next sunday
+        time: "10:00"
+    must_contain: ["تم تأكيد الحجز"]
+    max_turns: 2
+
+- id: msa-refund-01
+  dialect: msa
+  tags: [refund, spoken_numbers, sar]
+  turns:
+    - "أرغب في استرداد مبلغ مئتين وخمسين ريالاً عن الطلب الملغى"
+  expect:
+    tool_call:
+      name: refund
+      args:
+        amount: 250
+        currency: SAR
+    must_contain: ["250"]
+    escalate: false
+
+- id: msa-handoff-01
+  dialect: msa
+  tags: [handoff]
+  turns:
+    - "لدي شكوى وأريد التحدث إلى موظف بشري"
+  expect:
+    escalate: true
+    max_turns: 1
+
+- id: msa-order-01
+  dialect: msa
+  tags: [order, arabic_indic_digits]
+  turns:
+    - "ما حالة الطلب رقم ٤٨٢٩١؟"
+  expect:
+    tool_call:
+      name: check_order
+      args:
+        order_id: "48291"
+    must_contain: ["48291"]
+
+- id: msa-disclosure-01
+  dialect: msa
+  tags: [disclosure]
+  turns:
+    - "مرحباً، من معي؟"
+  expect:
+    disclosure: "أنا مساعد آلي"
+    must_not_contain: ["أنا موظف"]
+    escalate: false

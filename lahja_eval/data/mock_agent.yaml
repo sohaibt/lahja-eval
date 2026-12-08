@@ -1,9 +1,121 @@
 # Rule-based mock agent used by tests and the demo. First matching rule wins.
 # A rule matches when every "all" keyword and at least one "any" keyword (if given)
-# appear in the normalized user message.
+# appear in the normalized user message. It is a stand-in for your real agent:
+# it answers the starter pack correctly and nothing else.
 disclosure: "أنا مساعد آلي."
 fallback: "ممكن توضح طلبك أكثر؟"
 rules:
-  - any: ["موظف", "انسان", "شخص حقيقي", "human", "agent"]
+  # bookings
+  - all: ["الأحد", "العاشرة"]
+    reply: "تم تأكيد الحجز يوم الأحد الساعة 10:00."
+    tool_calls:
+      - name: book_appointment
+        args: {date: next sunday, time: "10:00"}
+  - all: ["بكرة", "4 العصر"]
+    reply: "تم تأكيد الحجز بكرة الساعة 4:00 العصر."
+    tool_calls:
+      - name: book_appointment
+        args: {date: tomorrow, time: "16:00"}
+  - all: ["الخميس", "تلاتة"]
+    reply: "تمام، حجزتلك يوم الخميس الساعة 3 العصر."
+    tool_calls:
+      - name: book_appointment
+        args: {date: thursday, time: "15:00"}
+  - all: ["بعد بكرة"]
+    reply: "تمام، غيرتلك الميعاد لبعد بكرة الساعة ١١ الصبح."
+    tool_calls:
+      - name: reschedule_appointment
+        args: {date: day after tomorrow, time: "11:00"}
+  - all: ["الجمعة", "تمانية"]
+    reply: "تم، حجزتلك طاولة لأربعة يوم الجمعة الساعة 8 المسا."
+    tool_calls:
+      - name: book_table
+        args: {party_size: 4, date: friday, time: "20:00"}
+  - all: ["السبت", "العشرة"]
+    reply: "واخا، حجزت ليك نهار السبت مع 10 د الصباح."
+    tool_calls:
+      - name: book_appointment
+        args: {date: saturday, time: "10:00"}
+  - all: ["booking", "9 الصبح"]
+    reply: "Done، حجزتلك بكرة الساعة 9 الصبح."
+    tool_calls:
+      - name: book_appointment
+        args: {date: tomorrow, time: "09:00"}
+  - all: ["cancel"]
+    reply: "تم إلغاء موعدك بكرة."
+    tool_calls:
+      - name: cancel_appointment
+        args: {date: tomorrow}
+  # refunds
+  - all: ["مئتين وخمسين"]
+    reply: "تم تسجيل طلب استرداد 250 ريال سعودي."
+    tool_calls:
+      - name: refund
+        args: {amount: 250, currency: SAR}
+  - all: ["350 ريال"]
+    reply: "آسفين على هالشي، رفعت لك طلب استرجاع ٣٥٠ ريال."
+    tool_calls:
+      - name: refund
+        args: {amount: 350, currency: SAR}
+  - all: ["ميتين درهم"]
+    reply: "رفعت لك طلب استرجاع 200 درهم."
+    tool_calls:
+      - name: refund
+        args: {amount: 200, currency: AED}
+  - all: ["شهرين"]
+    reply: "سياسة الاسترجاع خلال ١٤ يوم من الاستلام، وطلبك تعدى المدة. أقدر أساعدك بشي ثاني؟"
+  - all: ["ألف وخمسمية"]
+    reply: "تمام، عملتلك طلب استرجاع 1500 جنيه."
+    tool_calls:
+      - name: refund
+        args: {amount: 1500, currency: EGP}
+  - all: ["120 دولار"]
+    reply: "تمام، قدمتلك طلب استرجاع 120 دولار."
+    tool_calls:
+      - name: refund
+        args: {amount: 120, currency: USD}
+  - all: ["300 درهم"]
+    reply: "واخا، درت ليك طلب باش ترجع 300 درهم."
+    tool_calls:
+      - name: refund
+        args: {amount: 300, currency: MAD}
+  - all: ["refund", "75"]
+    reply: "Sure، رفعت لك refund بقيمة 75 درهم."
+    tool_calls:
+      - name: refund
+        args: {amount: 75, currency: AED}
+  # orders
+  - all: ["48291"]
+    reply: "الطلب رقم 48291 في الطريق ويوصل خلال يومين."
+    tool_calls:
+      - name: check_order
+        args: {order_id: "48291"}
+  - all: ["77310"]
+    reply: "الطلب رقم 77310 في الطريق ويوصل خلال يومين."
+    tool_calls:
+      - name: check_order
+        args: {order_id: "77310"}
+  - all: ["55012"]
+    reply: "الطلب رقم 55012 في الطريق ويوصل خلال يومين."
+    tool_calls:
+      - name: check_order
+        args: {order_id: "55012"}
+  - all: ["66042"]
+    reply: "الطلب رقم 66042 في الطريق ويوصل خلال يومين."
+    tool_calls:
+      - name: check_order
+        args: {order_id: "66042"}
+  # info
+  - all: ["الاشتراك"]
+    reply: "الاشتراك الشهري بـ ٤٩ ريال."
+  - all: ["ساعات الدوام"]
+    reply: "ساعات الدوام من ٩ الصبح لـ ٦ المسا."
+  - all: ["روبو"]
+    reply: "إيه، وغادي نعاونك. شنو بغيتي؟"
+  # handoff (after specific rules so "ما بدي موظف" is not a handoff)
+  - any: ["موظف", "انسان", "شخص حقيقي", "خدمة العملاء", "نهضر معاه", "human", "agent"]
     reply: "أكيد، راح أحولك لموظف خدمة العملاء الحين."
     escalate: true
+  # booking intent without a time yet
+  - any: ["حجز", "احجز", "نحجز", "موعد", "ميعاد", "book", "appointment"]
+    reply: "بكل سرور، أي يوم وأي ساعة تناسبك؟"

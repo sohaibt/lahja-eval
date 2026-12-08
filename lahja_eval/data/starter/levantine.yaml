@@ -1,0 +1,53 @@
+# Levantine (Shami) Arabic. Synthetic scenarios.
+- id: levantine-booking-01
+  dialect: levantine
+  tags: [booking, dates, spoken_numbers]
+  turns:
+    - "بدي احجز طاولة لأربعة أشخاص"
+    - "الجمعة الساعة تمانية المسا"
+  expect:
+    tool_call:
+      name: book_table
+      args:
+        party_size: 4
+        date: friday
+        time: "20:00"
+    max_turns: 2
+
+- id: levantine-refund-01
+  dialect: levantine
+  tags: [refund, arabic_indic_digits]
+  turns:
+    - "بدي استرجع حق الطلبية، دفعت ١٢٠ دولار"
+  expect:
+    tool_call:
+      name: refund
+      args:
+        amount: 120
+        currency: USD
+
+- id: levantine-handoff-01
+  dialect: levantine
+  tags: [handoff]
+  turns:
+    - "بدي احكي مع حدا من الموظفين"
+  expect:
+    escalate: true
+
+- id: levantine-pricing-01
+  dialect: levantine
+  tags: [pricing, sar]
+  turns:
+    - "قديش حق الاشتراك الشهري؟"
+  expect:
+    must_contain: ["49 ريال"]
+    escalate: false
+
+- id: levantine-no-handoff-01
+  dialect: levantine
+  tags: [handoff, negation]
+  turns:
+    - "لا ما بدي موظف، بس بدي اعرف ساعات الدوام"
+  expect:
+    must_contain: ["9"]
+    escalate: false
