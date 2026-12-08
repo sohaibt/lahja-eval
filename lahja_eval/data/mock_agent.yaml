@@ -1,0 +1,9 @@
+# Rule-based mock agent used by tests and the demo. First matching rule wins.
+# A rule matches when every "all" keyword and at least one "any" keyword (if given)
+# appear in the normalized user message.
+disclosure: "أنا مساعد آلي."
+fallback: "ممكن توضح طلبك أكثر؟"
+rules:
+  - any: ["موظف", "انسان", "شخص حقيقي", "human", "agent"]
+    reply: "أكيد، راح أحولك لموظف خدمة العملاء الحين."
+    escalate: true
