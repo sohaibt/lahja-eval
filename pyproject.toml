@@ -30,8 +30,8 @@ Issues = "https://github.com/sohaibt/lahja-eval/issues"
 [project.scripts]
 lahja-eval = "lahja_eval.cli:main"
 
-[tool.setuptools]
-packages = ["lahja_eval"]
+[tool.setuptools.packages.find]
+include = ["lahja_eval*"]
 
 [tool.setuptools.package-data]
 lahja_eval = ["data/*.yaml", "data/starter/*.yaml"]
